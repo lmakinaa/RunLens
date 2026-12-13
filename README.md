@@ -72,10 +72,18 @@ cloud services are not required. The intended local endpoints are:
 - Grafana: `http://grafana.lgtm.local`
 - IPFS gateway: `http://ipfs.lgtm.local`
 
-**Setup and run commands will be documented here when the application,
-Makefile, and Kubernetes manifests are present.** This checkout currently
-does not yet include the application or deployment files, so there is not a
-runnable application or deployment command to provide.
+The frontend is a small React/Vite playground shell. It currently provides the
+editor UI only; execution is not connected to a backend yet.
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+The Vite development server prints the local URL after startup. Kubernetes
+deployment and backend setup will be documented when those components are
+implemented.
 
 ## Observability goals
 
