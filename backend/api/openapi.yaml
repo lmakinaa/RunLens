@@ -1,0 +1,35 @@
+openapi: 3.1.0
+
+info:
+  title: RunLens API
+  version: 0.1.0
+  description: API contract for the RunLens code playground.
+
+paths:
+  # TODO: Add schemas and complete endpoint definitions.
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Placeholder response
+
+  /api/runs:
+    post:
+      summary: Submit code for execution
+      responses:
+        "202":
+          description: Placeholder accepted response
+
+  /api/runs/{runId}:
+    get:
+      summary: Get run status and result
+      parameters:
+        - name: runId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Placeholder run result
