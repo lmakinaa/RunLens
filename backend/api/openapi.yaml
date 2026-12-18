@@ -3,23 +3,47 @@ openapi: 3.1.0
 info:
   title: RunLens API
   version: 0.1.0
-  description: API contract for the RunLens code playground.
 
 paths:
-  # TODO: Add schemas and complete endpoint definitions.
   /health:
     get:
-      summary: Health check
+      summary: Check API health
       responses:
         "200":
-          description: Placeholder response
+          description: API is healthy.
 
   /api/runs:
     post:
       summary: Submit code for execution
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - source
+              properties:
+                source:
+                  type: string
       responses:
         "202":
-          description: Placeholder accepted response
+          description: Run accepted.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - runId
+                  - status
+                properties:
+                  runId:
+                    type: string
+                  status:
+                    type: string
+                    enum: [queued, running]
+        "400":
+          description: Invalid request.
 
   /api/runs/{runId}:
     get:
@@ -32,4 +56,23 @@ paths:
             type: string
       responses:
         "200":
-          description: Placeholder run result
+          description: Run status and result.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - runId
+                  - status
+                properties:
+                  runId:
+                    type: string
+                  status:
+                    type: string
+                    enum: [queued, running, succeeded, failed]
+                  output:
+                    type: string
+                  error:
+                    type: string
+        "404":
+          description: Run not found.
